@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | Projects, Music, & Art</title>
+    <title>Jacob Kim | Projects, Music, & Art</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
             overflow-x: hidden;
         }
 
-        /* The visualizer canvas stays fixed behind all content */
+        /* Fixed background audio canvas visualizer */
         #visualizer-canvas {
             position: fixed;
             top: 0;
@@ -46,51 +46,65 @@
             width: 100vw;
             height: 100vh;
             z-index: 0;
-            pointer-events: none; /* Let clicks pass through to HTML, we'll track them manually */
+            pointer-events: none;
         }
 
-        /* Main content wrapper */
+        /* Main layout wrapper */
         #content-wrapper {
             position: relative;
             z-index: 10;
             width: 100%;
         }
 
-        /* Glassmorphism utilities */
+        /* Modern Glassmorphism Styling */
         .glass-panel {
-            background: rgba(15, 15, 15, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(15, 15, 15, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
         }
 
         .glass-nav {
-            background: rgba(5, 5, 5, 0.8);
+            background: rgba(5, 5, 5, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Typography enhancements */
+        /* Text glow and button styling */
         .text-glow {
             text-shadow: 0 0 15px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.1);
         }
 
         .pixel-btn {
-            background-color: rgba(20, 20, 20, 0.8);
+            background-color: rgba(25, 25, 25, 0.85);
             border: 1px solid #444;
             color: #ddd;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .pixel-btn:hover {
             background-color: #ffffff;
             color: #000000;
-            box-shadow: 0 0 15px rgba(255,255,255,0.4);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
             transform: translateY(-2px);
         }
 
-        /* Hide scrollbar for clean look */
+        /* Track item active highlight styling */
+        .track-item {
+            transition: all 0.2s ease;
+        }
+        .track-item.active-track {
+            background: rgba(255, 255, 255, 0.12);
+            border-left: 4px solid #ffffff;
+        }
+
+        /* Audio slider input custom styling */
+        input[type="range"] {
+            accent-color: #ffffff;
+        }
+
+        /* Sleek custom scrollbars */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -108,9 +122,9 @@
 </head>
 <body class="antialiased selection:bg-white selection:text-black">
 
-    <!-- Background Canvas for Interactive Geometry -->
+    <!-- Interactive Canvas Background -->
     <canvas id="visualizer-canvas"></canvas>
-    <audio id="bg-music" src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" loop crossorigin="anonymous" style="display:none;"></audio>
+    <audio id="bg-music" crossorigin="anonymous" style="display:none;"></audio>
 
     <!-- Top Navigation Bar -->
     <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
@@ -122,13 +136,13 @@
                     </a>
                 </div>
                 <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
+                    <div class="ml-10 flex items-center space-x-8">
                         <a href="#projects" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Projects</a>
                         <a href="#youtube" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">YouTube</a>
                         <a href="#music" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Music</a>
                         <a href="#artwork" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Artwork</a>
                         <button id="toggle-audio-btn" class="ml-4 pixel-btn w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Play/Pause Music">
-                            <svg class="icon-play w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
                             <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
                         </button>
                     </div>
@@ -137,7 +151,7 @@
                 <div class="-mr-2 flex md:hidden">
                     <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
                         <span class="sr-only">Open main menu</span>
-                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
@@ -152,9 +166,9 @@
                 <a href="#music" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Music</a>
                 <a href="#artwork" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Artwork</a>
                 <div class="mt-4 flex items-center justify-between px-3 py-2 bg-white/5 rounded-lg border border-white/10">
-                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Audio Player</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Audio Control</span>
                     <button id="toggle-audio-btn-mobile" class="pixel-btn w-10 h-10 rounded-full flex items-center justify-center">
-                        <svg class="icon-play w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                        <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
                         <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
                     </button>
                 </div>
@@ -162,19 +176,22 @@
         </div>
     </nav>
 
-    <!-- Song Info Banner (appears below nav when playing) -->
-    <div id="song-info-banner" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
-        <div class="glass-panel px-5 py-2 rounded-full flex items-center gap-3">
-            <div class="flex space-x-1 items-end h-3">
-                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite] h-full"></div>
-                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_100ms] h-2/3"></div>
-                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_200ms] h-full"></div>
+    <!-- Floating Song Info Banner -->
+    <div id="song-info-banner" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none max-w-md w-full px-4">
+        <div class="glass-panel px-5 py-2.5 rounded-full flex items-center justify-between shadow-2xl border border-white/20">
+            <div class="flex items-center space-x-3 overflow-hidden">
+                <div class="flex space-x-1 items-end h-3.5 w-4 flex-shrink-0">
+                    <div class="w-1 bg-green-400 animate-[bounce_1s_infinite] h-full"></div>
+                    <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_100ms] h-2/3"></div>
+                    <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_200ms] h-full"></div>
+                </div>
+                <span id="banner-track-title" class="text-xs font-bold uppercase tracking-widest text-gray-100 truncate">Now Playing: Waiting For You</span>
             </div>
-            <span class="text-xs font-bold uppercase tracking-widest text-gray-200 drop-shadow-md">Now Playing: Tech House Vibes</span>
+            <span id="banner-track-num" class="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded-full text-gray-300 ml-2">01/16</span>
         </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main Content Wrapper -->
     <div id="content-wrapper">
         
         <!-- Hero Section -->
@@ -265,8 +282,7 @@
                 <!-- Video 1 -->
                 <div class="glass-panel p-2 rounded-xl">
                     <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
-                        <!-- Mock Video Thumbnail -->
-                        <img src="https://placehold.co/1280x720/050505/fff?text=Coding+Tutorial:+Canvas+API" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://placehold.co/1280x720/050505/fff?text=Coding+Tutorial:+Canvas+API" alt="Tutorial" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
@@ -282,7 +298,7 @@
                 <!-- Video 2 -->
                 <div class="glass-panel p-2 rounded-xl">
                     <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
-                        <img src="https://placehold.co/1280x720/111/fff?text=Web+Audio+API+Masterclass" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://placehold.co/1280x720/111/fff?text=Web+Audio+API+Masterclass" alt="Masterclass" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
@@ -297,50 +313,93 @@
             </div>
         </section>
 
-        <!-- Music Section -->
+        <!-- Music Section with 16 Track Audio Player -->
         <section id="music" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-            <div class="mb-16">
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Original Music</h2>
-                <div class="h-1 w-24 bg-white/20 rounded"></div>
+            <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Original Discography</h2>
+                    <div class="h-1 w-24 bg-white/20 rounded"></div>
+                </div>
+                <div class="text-gray-400 text-sm font-mono bg-white/5 px-4 py-2 rounded-lg border border-white/10">
+                    16 Lossless FLAC Tracks
+                </div>
             </div>
 
-            <div class="glass-panel rounded-xl overflow-hidden p-6 md:p-10">
-                <div class="flex flex-col md:flex-row gap-8 items-center md:items-start mb-10">
-                    <img src="https://placehold.co/300x300/1a1a1a/fff?text=Album+Art" alt="Album Cover" class="w-48 h-48 rounded-lg shadow-2xl object-cover">
-                    <div class="flex-grow text-center md:text-left">
-                        <h3 class="text-3xl font-display font-bold mb-2 text-glow">Neon Horizons EP</h3>
-                        <p class="text-gray-400 mb-6">Electronic / Synthwave • 2025</p>
-                        <div class="flex justify-center md:justify-start gap-4">
-                            <button class="pixel-btn px-6 py-2 rounded text-sm font-bold uppercase flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg> Play All
-                            </button>
-                            <button class="bg-white/10 hover:bg-white/20 transition-colors px-6 py-2 rounded text-sm font-bold uppercase">Spotify</button>
+            <!-- Master Player Dashboard -->
+            <div class="glass-panel rounded-2xl overflow-hidden p-6 md:p-10 mb-8 border border-white/10 shadow-2xl">
+                <div class="flex flex-col lg:flex-row gap-8 items-center lg:items-start mb-8">
+                    <!-- Album Cover Art with interactive visual overlay -->
+                    <div class="relative group">
+                        <img src="https://placehold.co/320x320/141414/ffffff?text=Jacob+Kim+FLAC" alt="Album Cover" class="w-56 h-56 md:w-64 md:h-64 rounded-xl shadow-2xl object-cover border border-white/10">
+                        <div id="art-play-overlay" class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                            <div class="w-16 h-16 bg-white/90 text-black rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-transform">
+                                <svg id="art-play-icon" class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                                <svg id="art-pause-icon" class="w-8 h-8 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Track Details & Audio Controls -->
+                    <div class="flex-grow w-full text-center lg:text-left flex flex-col justify-between h-full space-y-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
+                                <span class="bg-white/10 text-xs font-mono px-3 py-1 rounded-full uppercase tracking-wider text-gray-300">FLAC Audio</span>
+                                <span id="player-track-counter" class="text-xs font-mono text-gray-400">Track 01 of 16</span>
+                            </div>
+                            <h3 id="player-title" class="text-3xl md:text-4xl font-display font-bold mb-2 text-glow truncate">Waiting For You</h3>
+                            <p class="text-gray-400 text-sm">Jacob Kim • High Quality FLAC Collection</p>
+                        </div>
+
+                        <!-- Main Scrubber / Timeline Bar -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono text-gray-400">
+                                <span id="current-time">0:00</span>
+                                <span id="total-duration">0:00</span>
+                            </div>
+                            <input type="range" id="seek-bar" value="0" min="0" max="100" class="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <!-- Player Controls Bar -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-2">
+                            <!-- Transport Buttons -->
+                            <div class="flex items-center space-x-4">
+                                <button id="btn-prev" class="p-3 bg-white/5 hover:bg-white/15 text-white rounded-full transition-colors" title="Previous Track">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                                </button>
+                                <button id="btn-main-play" class="pixel-btn w-14 h-14 rounded-full flex items-center justify-center shadow-lg" title="Play/Pause">
+                                    <svg id="main-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                                    <svg id="main-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                </button>
+                                <button id="btn-next" class="p-3 bg-white/5 hover:bg-white/15 text-white rounded-full transition-colors" title="Next Track">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11.556 5.231A1 1 0 0113 6.138v7.724a1 1 0 01-1.444.907l-6-3.862a1 1 0 010-1.814l6-3.862zM15 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z" transform="rotate(180 10 10)"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Volume & Actions -->
+                            <div class="flex items-center space-x-3 w-full sm:w-auto justify-center">
+                                <button id="btn-mute" class="text-gray-400 hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+                                </button>
+                                <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="0.8" class="w-24 h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                <button id="btn-play-all" class="pixel-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-wider ml-2">
+                                    Play All
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tracklist -->
-                <div class="space-y-2">
-                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
-                        <span class="w-8 text-gray-500 group-hover:text-white">01</span>
-                        <span class="flex-grow font-medium">Digital Dawn</span>
-                        <span class="text-gray-500">3:42</span>
+                <!-- Track Filter Search Input -->
+                <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Tracklist Catalog</span>
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="track-search" placeholder="Search tracks..." class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-white/30">
                     </div>
-                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
-                        <span class="w-8 text-gray-500 group-hover:text-white">02</span>
-                        <span class="flex-grow font-medium">Cybernetic Pulse</span>
-                        <span class="text-gray-500">4:15</span>
-                    </div>
-                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
-                        <span class="w-8 text-gray-500 group-hover:text-white">03</span>
-                        <span class="flex-grow font-medium">Logic Gates</span>
-                        <span class="text-gray-500">2:58</span>
-                    </div>
-                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
-                        <span class="w-8 text-gray-500 group-hover:text-white">04</span>
-                        <span class="flex-grow font-medium">System Override</span>
-                        <span class="text-gray-500">5:10</span>
-                    </div>
+                </div>
+
+                <!-- Complete 16 Tracklist Table -->
+                <div id="tracklist-container" class="mt-4 space-y-1 max-h-[500px] overflow-y-auto pr-2">
+                    <!-- Populated dynamically by JavaScript -->
                 </div>
             </div>
         </section>
@@ -353,66 +412,317 @@
                 <p class="mt-4 text-gray-400">Algorithmic creations using shaders, canvas, and mathematics.</p>
             </div>
 
-            <!-- Masonry Grid Approximation using CSS Grid -->
+            <!-- Masonry Grid Approximation -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/0a0a0a/fff?text=Fractal+1" alt="">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/151515/fff?text=Noise+Field" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/0a0a0a/fff?text=Fractal+1" alt="Art 1">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/151515/fff?text=Noise+Field" alt="Art 2">
                 </div>
                 <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/222/fff?text=Geometry+2" alt="">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/050505/fff?text=Raymarch" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/222/fff?text=Geometry+2" alt="Art 3">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/050505/fff?text=Raymarch" alt="Art 4">
                 </div>
                 <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/111/fff?text=Particle+Sim" alt="">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/1a1a1a/fff?text=Web+GL" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/111/fff?text=Particle+Sim" alt="Art 5">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/1a1a1a/fff?text=Web+GL" alt="Art 6">
                 </div>
             </div>
         </section>
 
         <!-- Footer -->
         <footer class="py-8 text-center text-gray-500 text-sm border-t border-white/5 glass-panel border-b-0 border-x-0 rounded-none">
-            <p>&copy; 2026 Creative Developer. All systems nominal.</p>
+            <p>&copy; 2026 Jacob Kim. All systems nominal.</p>
         </footer>
 
     </div>
 
-    <!-- Interactive Background Visualizer Script -->
+    <!-- Interactive Background Visualizer & Audio Engine Script -->
     <script>
-        // DOM Elements
+        // Track list definitions (16 FLAC Audio Tracks)
+        const trackList = [
+            { id: 1, title: "Waiting For You", file: "Audio/GRtrack1.flac" },
+            { id: 2, title: "My Reason To Live", file: "Audio/GRtrack2.flac" },
+            { id: 3, title: "Angelic Pursuit", file: "Audio/GRtrack3.flac" },
+            { id: 4, title: "Do Not Be Afraid", file: "Audio/GRtrack4.flac" },
+            { id: 5, title: "Court Of The Principalities", file: "Audio/GRtrack5.flac" },
+            { id: 6, title: "Conflicting Powers", file: "Audio/GRtrack6.flac" },
+            { id: 7, title: "Virtuous Creations", file: "Audio/GRtrack7.flac" },
+            { id: 8, title: "Dominion Over 2D Space", file: "Audio/GRtrack8.flac" },
+            { id: 9, title: "Four Faced Face Off", file: "Audio/GRtrack9.flac" },
+            { id: 10, title: "Burning Down The Throne", file: "Audio/GRtrack10.flac" },
+            { id: 11, title: "Dance Of The Seraphim", file: "Audio/GRtrack11.flac" },
+            { id: 12, title: "The Reason You Exist", file: "Audio/GRtrack12.flac" },
+            { id: 13, title: "Geometry Hell", file: "Audio/GRtrack13.flac" },
+            { id: 14, title: "Axial Ascent", file: "Audio/GRtrack14.flac" },
+            { id: 15, title: "Final Reflections", file: "Audio/GRtrack15.flac" },
+            { id: 16, title: "Thank You For Existing", file: "Audio/GRtrack16.flac" }
+        ];
+
+        // Global State
+        let currentTrackIndex = 0;
+        let isAudioInitialized = false;
+        let isPlaying = false;
+
+        // Canvas & Visualizer
         const canvasEl = document.getElementById('visualizer-canvas');
         const ctx = canvasEl.getContext('2d');
         const mainTitleEl = document.getElementById('main-title');
         const audioElement = document.getElementById('bg-music');
-        
-        // Navigation toggle
-        const toggleAudioBtn = document.getElementById('toggle-audio-btn');
-        const toggleAudioBtnMobile = document.getElementById('toggle-audio-btn-mobile');
 
-        // State Variables
-        let displayWidth = window.innerWidth;
-        let displayHeight = window.innerHeight;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
-        
+        // Web Audio API context
         let audioContext = null;
         let analyser = null;
         let source = null;
         let dataArray = null;
-        
-        let isAudioInitialized = false;
-        let isPlaying = false;
-        let lastAnimateTime = Date.now();
-        let animationId;
 
-        // Visualizer config
+        // Player Controls DOM Elements
+        const toggleAudioBtn = document.getElementById('toggle-audio-btn');
+        const toggleAudioBtnMobile = document.getElementById('toggle-audio-btn-mobile');
+        const playerTitle = document.getElementById('player-title');
+        const playerCounter = document.getElementById('player-track-counter');
+        const btnMainPlay = document.getElementById('btn-main-play');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnPlayAll = document.getElementById('btn-play-all');
+        const btnMute = document.getElementById('btn-mute');
+        const seekBar = document.getElementById('seek-bar');
+        const volumeBar = document.getElementById('volume-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalDurationEl = document.getElementById('total-duration');
+        const tracklistContainer = document.getElementById('tracklist-container');
+        const trackSearchInput = document.getElementById('track-search');
+        const artPlayOverlay = document.getElementById('art-play-overlay');
+
+        // Format seconds into MM:SS
+        function formatTime(seconds) {
+            if (isNaN(seconds) || seconds < 0) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Render Tracklist UI
+        function renderTracklist(filter = "") {
+            tracklistContainer.innerHTML = "";
+            const filtered = trackList.filter(t => t.title.toLowerCase().includes(filter.toLowerCase()));
+
+            if (filtered.length === 0) {
+                tracklistContainer.innerHTML = `<div class="p-4 text-center text-gray-500 text-sm">No tracks found.</div>`;
+                return;
+            }
+
+            filtered.forEach((track) => {
+                const isCurrent = trackList[currentTrackIndex].id === track.id;
+                const trackEl = document.createElement('div');
+                trackEl.className = `track-item flex items-center justify-between p-3.5 hover:bg-white/10 rounded-xl cursor-pointer ${isCurrent ? 'active-track' : ''}`;
+                
+                const numFormatted = track.id < 10 ? `0${track.id}` : `${track.id}`;
+                
+                trackEl.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <span class="w-6 text-xs font-mono text-gray-400 font-bold">${numFormatted}</span>
+                        <div>
+                            <p class="font-medium text-sm ${isCurrent ? 'text-white text-glow font-bold' : 'text-gray-200'}">${track.title}</p>
+                            <p class="text-[11px] font-mono text-gray-500">${track.file}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        ${isCurrent && isPlaying ? `
+                            <div class="flex space-x-0.5 items-end h-3 w-3 mr-2">
+                                <div class="w-0.5 bg-green-400 animate-[bounce_0.8s_infinite] h-full"></div>
+                                <div class="w-0.5 bg-green-400 animate-[bounce_0.8s_infinite_150ms] h-1/2"></div>
+                                <div class="w-0.5 bg-green-400 animate-[bounce_0.8s_infinite_300ms] h-full"></div>
+                            </div>
+                        ` : `
+                            <div class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-white/20 flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5 text-gray-300 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            </div>
+                        `}
+                    </div>
+                `;
+
+                trackEl.addEventListener('click', () => {
+                    const originalIndex = trackList.findIndex(t => t.id === track.id);
+                    if (originalIndex !== -1) {
+                        selectTrack(originalIndex, true);
+                    }
+                });
+
+                tracklistContainer.appendChild(trackEl);
+            });
+        }
+
+        function initAudioContext() {
+            if (isAudioInitialized) return;
+            
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+
+            audioContext = new AudioCtx();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            try {
+                source = audioContext.createMediaElementSource(audioElement);
+                source.connect(analyser);
+                analyser.connect(audioContext.destination);
+            } catch (e) {
+                console.log("Audio node already created or CORS limitation", e);
+            }
+
+            audioElement.volume = parseFloat(volumeBar.value);
+            isAudioInitialized = true;
+        }
+
+        function selectTrack(index, autoPlay = true) {
+            currentTrackIndex = index;
+            const track = trackList[currentTrackIndex];
+            
+            audioElement.src = track.file;
+            playerTitle.textContent = track.title;
+            playerCounter.textContent = `Track ${track.id < 10 ? '0' : ''}${track.id} of 16`;
+            
+            // Update Banner
+            document.getElementById('banner-track-title').textContent = `Now Playing: ${track.title}`;
+            document.getElementById('banner-track-num').textContent = `${track.id < 10 ? '0' : ''}${track.id}/16`;
+
+            renderTracklist(trackSearchInput.value);
+
+            if (autoPlay) {
+                playAudio();
+            } else {
+                updateUIState(false);
+            }
+        }
+
+        function playAudio() {
+            initAudioContext();
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            audioElement.play().then(() => {
+                isPlaying = true;
+                updateUIState(true);
+            }).catch(err => {
+                console.warn("Audio playback issue:", err);
+                // Fallback display state
+                isPlaying = false;
+                updateUIState(false);
+            });
+        }
+
+        function pauseAudio() {
+            audioElement.pause();
+            isPlaying = false;
+            updateUIState(false);
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        }
+
+        function updateUIState(playing) {
+            const playIcons = document.querySelectorAll('.icon-play, #main-play-icon, #art-play-icon');
+            const pauseIcons = document.querySelectorAll('.icon-pause, #main-pause-icon, #art-pause-icon');
+            const songBanner = document.getElementById('song-info-banner');
+
+            if (playing) {
+                playIcons.forEach(icon => icon.classList.add('hidden'));
+                pauseIcons.forEach(icon => icon.classList.remove('hidden'));
+                if (songBanner) {
+                    songBanner.classList.remove('opacity-0', '-translate-y-4');
+                    songBanner.classList.add('opacity-100', 'translate-y-0');
+                }
+            } else {
+                playIcons.forEach(icon => icon.classList.remove('hidden'));
+                pauseIcons.forEach(icon => icon.classList.add('hidden'));
+                if (songBanner) {
+                    songBanner.classList.remove('opacity-100', 'translate-y-0');
+                    songBanner.classList.add('opacity-0', '-translate-y-4');
+                }
+            }
+            renderTracklist(trackSearchInput.value);
+        }
+
+        // Attach Transport Controls
+        btnMainPlay.addEventListener('click', toggleAudio);
+        toggleAudioBtn.addEventListener('click', toggleAudio);
+        toggleAudioBtnMobile.addEventListener('click', toggleAudio);
+        artPlayOverlay.addEventListener('click', toggleAudio);
+
+        btnPrev.addEventListener('click', () => {
+            let nextIndex = currentTrackIndex - 1;
+            if (nextIndex < 0) nextIndex = trackList.length - 1;
+            selectTrack(nextIndex, isPlaying);
+        });
+
+        btnNext.addEventListener('click', () => {
+            let nextIndex = (currentTrackIndex + 1) % trackList.length;
+            selectTrack(nextIndex, isPlaying);
+        });
+
+        btnPlayAll.addEventListener('click', () => {
+            selectTrack(0, true);
+        });
+
+        // Audio seek and volume listeners
+        audioElement.addEventListener('timeupdate', () => {
+            if (audioElement.duration) {
+                const progress = (audioElement.currentTime / audioElement.duration) * 100;
+                seekBar.value = progress;
+                currentTimeEl.textContent = formatTime(audioElement.currentTime);
+                totalDurationEl.textContent = formatTime(audioElement.duration);
+            }
+        });
+
+        audioElement.addEventListener('ended', () => {
+            // Auto advance to next track
+            let nextIndex = (currentTrackIndex + 1) % trackList.length;
+            selectTrack(nextIndex, true);
+        });
+
+        seekBar.addEventListener('input', () => {
+            if (audioElement.duration) {
+                audioElement.currentTime = (seekBar.value / 100) * audioElement.duration;
+            }
+        });
+
+        volumeBar.addEventListener('input', () => {
+            audioElement.volume = volumeBar.value;
+        });
+
+        btnMute.addEventListener('click', () => {
+            audioElement.muted = !audioElement.muted;
+            btnMute.classList.toggle('text-red-400', audioElement.muted);
+        });
+
+        trackSearchInput.addEventListener('input', (e) => {
+            renderTracklist(e.target.value);
+        });
+
+        // Visualizer Physics & Geometry Engine
+        let displayWidth = window.innerWidth;
+        let displayHeight = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        
         const monochromeGlows = ['#ffffff', '#eeeeee', '#dddddd', '#cccccc', '#bbbbbb', '#aaaaaa'];
-        const numPolygons = 80; // slightly reduced for performance on a full site
+        const numPolygons = 75;
         let polygons = [];
         let particles = [];
         let ripples = [];
         
         let lastBeatTime = 0;
-        const beatInterval = (60000 / 130) * 2; // Approximate beat pulse logic
+        const beatInterval = (60000 / 128) * 2;
         let titleBeatScale = 1.0;
         let titleBounds = { centerX: displayWidth / 2, centerY: displayHeight / 2 };
 
@@ -425,7 +735,6 @@
             canvasEl.height = Math.floor(displayHeight * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             
-            // Update title bounds for visualizer reaction
             if (mainTitleEl) {
                 const rect = mainTitleEl.getBoundingClientRect();
                 titleBounds.centerX = rect.left + rect.width / 2;
@@ -477,9 +786,6 @@
                 ctx.closePath();
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 1;
-                ctx.lineJoin = 'round';
-                ctx.shadowBlur = 4 * this.alpha;
-                ctx.shadowColor = this.color;
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
                 ctx.fill();
                 ctx.stroke();
@@ -497,7 +803,7 @@
                 }
             }
             reset() {
-                this.baseRadius = Math.random() * 20 + 8; // Slightly smaller for background
+                this.baseRadius = Math.random() * 20 + 8;
                 this.radius = this.baseRadius;
                 this.color = monochromeGlows[Math.floor(Math.random() * monochromeGlows.length)];
                 this.freqIndex = Math.floor(Math.random() * 80);
@@ -507,11 +813,11 @@
                 this.reactivity = Math.random() * 0.5 + 0.15;
                 this.vertices = [];
                 for (let i = 0; i < 3; i++) this.vertices.push({ angleOffset: (Math.random() - 0.5) * 0.9, lengthMultiplier: Math.random() * 0.8 + 0.4 });
+                
                 const edge = Math.floor(Math.random() * 8);
                 const spawnOffset = 60;
-                const speedScale = 0.35; // Slower movement
+                const speedScale = 0.35;
                 
-                // Spawn off-screen logic
                 switch (edge) {
                     case 0: this.x = -spawnOffset; this.y = -spawnOffset; this.vx = (Math.random() * 0.5 + 0.1) * speedScale; this.vy = (Math.random() * 0.5 + 0.1) * speedScale; break;
                     case 1: this.x = Math.random() * displayWidth; this.y = -spawnOffset; this.vx = (Math.random() - 0.5) * 0.6 * speedScale; this.vy = (Math.random() * 0.5 + 0.15) * speedScale; break;
@@ -535,7 +841,7 @@
                 if (this.x < -200 || this.x > displayWidth + 200 || this.y < -200 || this.y > displayHeight + 200) this.reset();
 
                 const audioValue = audioData ? audioData[this.freqIndex] : 0;
-                this.radius += (this.baseRadius + (audioValue / 255) * 20 * this.reactivity - this.radius) * 0.1;
+                this.radius += (this.baseRadius + (audioValue / 255) * 22 * this.reactivity - this.radius) * 0.1;
             }
             draw(ctx, audioData) {
                 const audioValue = audioData ? audioData[this.freqIndex] : 0;
@@ -551,13 +857,11 @@
                     else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
                 }
                 ctx.closePath();
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; // More subtle strokes for background
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
                 ctx.lineWidth = 1;
-                ctx.lineJoin = 'round';
                 ctx.shadowBlur = isPlaying ? (3 + (audioValue / 255) * 15) : 3;
                 ctx.shadowColor = this.color;
                 
-                // Fill slightly interactive
                 const fillAlpha = isPlaying ? Math.min(0.2, (audioValue / 255) * 0.3) : 0.05;
                 ctx.fillStyle = `rgba(255, 255, 255, ${fillAlpha})`;
                 ctx.fill();
@@ -588,7 +892,7 @@
         function drawRipplingGrid(ctx) {
             ctx.save();
             const now = Date.now();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)'; // Very subtle grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
             ctx.lineWidth = 1;
             const gridSize = 100;
             for (let i = 0; i <= Math.ceil(displayHeight / gridSize); i++) {
@@ -616,80 +920,15 @@
             ripples.push({ x, y, startTime: Date.now(), duration: 1200, maxRadius: 400 + Math.random() * 200, intensity });
         }
 
-        function initAudio() {
-            if (isAudioInitialized) return;
-            
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) {
-                console.error('Web Audio API is not supported.');
-                return;
-            }
-
-            audioContext = new AudioCtx();
-            if (audioContext.state === 'suspended') {
-                audioContext.resume();
-            }
-
-            analyser = audioContext.createAnalyser();
-            analyser.fftSize = 256;
-            dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-            source = audioContext.createMediaElementSource(audioElement);
-            source.connect(analyser);
-            analyser.connect(audioContext.destination);
-
-            audioElement.volume = 0.5;
-            isAudioInitialized = true;
+        // Initialize entities
+        for (let i = 0; i < numPolygons; i++) {
+            polygons.push(new Polygon(true));
         }
 
-        function toggleAudio() {
-            if (!isAudioInitialized) {
-                initAudio();
-            }
-            
-            if (audioContext && audioContext.state === 'suspended') {
-                audioContext.resume();
-            }
-
-            const playIcons = document.querySelectorAll('.icon-play');
-            const pauseIcons = document.querySelectorAll('.icon-pause');
-            const songBanner = document.getElementById('song-info-banner');
-
-            if (isPlaying) {
-                audioElement.pause();
-                isPlaying = false;
-                playIcons.forEach(icon => icon.classList.remove('hidden'));
-                pauseIcons.forEach(icon => icon.classList.add('hidden'));
-                
-                if(songBanner) {
-                    songBanner.classList.remove('opacity-100', 'translate-y-0');
-                    songBanner.classList.add('opacity-0', '-translate-y-4');
-                }
-            } else {
-                audioElement.play().then(() => {
-                    isPlaying = true;
-                    playIcons.forEach(icon => icon.classList.add('hidden'));
-                    pauseIcons.forEach(icon => icon.classList.remove('hidden'));
-                    
-                    if(songBanner) {
-                        songBanner.classList.remove('opacity-0', '-translate-y-4');
-                        songBanner.classList.add('opacity-100', 'translate-y-0');
-                    }
-                }).catch(err => {
-                    console.log("Audio play blocked", err);
-                });
-            }
-        }
-
-        toggleAudioBtn.addEventListener('click', toggleAudio);
-        toggleAudioBtnMobile.addEventListener('click', toggleAudio);
-
-        // Global interaction listener for ripple and shatter
+        // Interactive background canvas clicks
         document.addEventListener('click', (e) => {
-            // Only shatter if they clicked the background or a glass panel, ignore direct button clicks to avoid double actions
             const x = e.clientX;
             const y = e.clientY;
-            
             triggerGridRipple(x, y, 0.7);
 
             polygons.forEach((p) => {
@@ -699,13 +938,7 @@
             });
         });
 
-        // Initialize entities
-        for (let i = 0; i < numPolygons; i++) {
-            polygons.push(new Polygon(true));
-        }
-
         function animate() {
-            // Base background clear - keep it pure dark
             ctx.clearRect(0, 0, displayWidth, displayHeight);
 
             let averageVolume = 0;
@@ -717,24 +950,19 @@
             }
 
             const now = Date.now();
-            
-            // Automatic ambient pulsing even without audio
             if (now - lastBeatTime >= beatInterval) {
                 lastBeatTime = now;
-                // Periodic ripple in center or randomly
-                if(Math.random() > 0.5) triggerGridRipple(titleBounds.centerX, titleBounds.centerY + (window.scrollY * 0.5), 0.4);
-                
+                if(Math.random() > 0.5) triggerGridRipple(titleBounds.centerX, titleBounds.centerY + (window.scrollY * 0.5), 0.35);
                 polygons.forEach((p) => { p.beatPulse = Math.max(p.beatPulse, 0.16); });
             }
 
-            // Smooth scaling of title - STRICTLY audio reactive
             let targetScale = 1.0;
             if (isPlaying && averageVolume > 0) {
                 targetScale = 1.0 + (averageVolume / 255) * 0.15;
             }
             titleBeatScale += (targetScale - titleBeatScale) * 0.15;
             
-            if(mainTitleEl) {
+            if (mainTitleEl) {
                 mainTitleEl.style.transform = `scale(${titleBeatScale})`;
             }
 
@@ -752,23 +980,24 @@
             });
             particles = particles.filter((p) => p.alpha > 0);
 
-            animationId = requestAnimationFrame(animate);
+            requestAnimationFrame(animate);
         }
 
-        // Navbar Scroll Effect
+        // Initialize First Track & UI on load
+        window.onload = function() {
+            selectTrack(0, false);
+            animate();
+        };
+
+        // Scroll Navbar Effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 20) {
-                navbar.classList.add('shadow-lg', 'bg-black/90');
-                navbar.classList.remove('bg-black/80');
+                navbar.classList.add('shadow-lg', 'bg-black/95');
             } else {
-                navbar.classList.remove('shadow-lg', 'bg-black/90');
-                navbar.classList.add('bg-black/80');
+                navbar.classList.remove('shadow-lg', 'bg-black/95');
             }
         });
-
-        // Start animation loop
-        animate();
     </script>
 </body>
 </html>
