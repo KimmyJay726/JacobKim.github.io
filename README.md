@@ -1,2 +1,2 @@
-# JacobKim.github.io
-My Personal Website
+# Personal Website
+Designed to be placed on LinkedIn
