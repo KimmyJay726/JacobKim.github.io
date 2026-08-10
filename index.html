@@ -21,7 +21,7 @@
                             50: '#f6f7fb',
                             900: '#0a0a0a',
                         }
-                    }
+                    } 
                 }
             }
         }
@@ -213,7 +213,7 @@
         <!-- Hero Section -->
         <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-20">
             <div class="text-center">
-                <h1 id="main-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter text-white mb-6 z-10 relative" style="text-shadow: 0 0 5px rgba(0, 212, 255, 0.8), 0 0 12.5px rgba(0, 212, 255, 0.6), 0 0 25px rgba(0, 212, 255, 0.4);">
+                <h1 id="main-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter text-white mb-6 z-10 relative">
                     Frontend &<br>Game Developer
                 </h1>
                 <p class="mt-4 text-xl md:text-2xl text-gray-400 font-light max-w-2xl mx-auto">
@@ -298,11 +298,11 @@
                 <!-- Featured Video Embedded -->
                 <div class="glass-panel p-2 rounded-xl shadow-2xl">
                     <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative">
-                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/wJw6lI9Omb8?si=rJjvmjK47SN7xr7g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/wJw6lI9Omb8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                     <div class="p-6 text-center md:text-left">
-                        <h3 class="font-bold text-2xl mb-2 font-display">Check out my latest creation</h3>
-                        <p class="text-gray-400 text-sm">Dive into the process and see how it all comes together.</p>
+                        <h3 class="font-bold text-2xl mb-2 font-display">Geometry Realm Cinematic Trailer</h3>
+                        <p class="text-gray-400 text-sm">Thank You for checking it out!!</p>
                     </div>
                 </div>
             </div>
@@ -984,13 +984,16 @@
                 }
             }
 
-            let glowIntensity = 5;
-            if (isPlaying && averageVolume > 0) {
-                glowIntensity = 5 + (averageVolume / 255) * 45; // Dynamic neon blue aura intensity
-            }
-            
             if (mainTitleEl) {
-                mainTitleEl.style.textShadow = `0 0 ${glowIntensity}px rgba(0, 212, 255, 0.8), 0 0 ${glowIntensity * 2.5}px rgba(0, 212, 255, 0.6), 0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.4), 0 0 ${glowIntensity * 8}px rgba(0, 212, 255, 0.2)`;
+                if (isPlaying) {
+                    let glowIntensity = 5;
+                    if (averageVolume > 0) {
+                        glowIntensity = 5 + (averageVolume / 255) * 45; // Dynamic neon blue aura intensity
+                    }
+                    mainTitleEl.style.textShadow = `0 0 ${glowIntensity}px rgba(0, 212, 255, 0.8), 0 0 ${glowIntensity * 2.5}px rgba(0, 212, 255, 0.6), 0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.4), 0 0 ${glowIntensity * 8}px rgba(0, 212, 255, 0.2)`;
+                } else {
+                    mainTitleEl.style.textShadow = 'none';
+                }
             }
 
             ripples = ripples.filter((r) => now - r.startTime < r.duration);
