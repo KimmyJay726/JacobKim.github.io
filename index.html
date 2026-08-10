@@ -128,7 +128,7 @@
 
     <!-- Top Navigation Bar -->
     <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="flex-shrink-0">
                     <a href="https://linktr.ee/KimmyJ726" target="_blank" class="font-display font-bold text-2xl tracking-widest text-white text-glow">
@@ -1086,17 +1086,15 @@
                 if (isPlaying && dataArray) {
                     // Calculate flowing offsets using time-based sine/cosine waves
                     const time = Date.now() * 0.0015;
-                    const flowX = Math.sin(time) * 15;
-                    const flowY = Math.cos(time * 1.2) * 10;
+                    const flowX = Math.sin(time) * 10;
+                    const flowY = Math.cos(time * 1.2) * 5;
                     
-                    // Create an intensely reactive glow mapping based on the bass volume
-                    let glowIntensity = 8 + (bassVolume / 255) * 65;
+                    // Reduced effect: simplified reactive glow to improve performance
+                    let glowIntensity = 5 + (bassVolume / 255) * 20;
                     
                     mainTitleEl.style.textShadow = `
-                        ${flowX}px ${flowY}px ${glowIntensity}px rgba(0, 212, 255, 0.9), 
-                        ${-flowX}px ${-flowY}px ${glowIntensity * 1.5}px rgba(0, 212, 255, 0.7), 
-                        0 0 ${glowIntensity * 3}px rgba(0, 212, 255, 0.5), 
-                        0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.3)
+                        ${flowX}px ${flowY}px ${glowIntensity}px rgba(0, 212, 255, 0.8), 
+                        0 0 ${glowIntensity * 2.5}px rgba(0, 212, 255, 0.4)
                     `;
                 } else {
                     mainTitleEl.style.textShadow = 'none';
