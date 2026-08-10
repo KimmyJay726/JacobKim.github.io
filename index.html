@@ -334,6 +334,45 @@
                     </div>
                 </div>
 
+                <!-- Project 6: Valve Hammer Map Maker -->
+                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
+                    <div class="h-48 bg-gray-900 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/2a1f1a/ffffff?text=CS2+Level+Design" alt="CS2 Custom Maps" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2025 – May 2025</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • Valve Corp Engine</div>
+                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">CS2 Campus Map</h3>
+                        <p class="text-gray-400 text-sm flex-grow mb-4">Designed fully playable, highly competitive Counter-Strike 2 maps modeled accurately after the university campus. Handled complex brushwork, mesh optimizations, and competitive nav-paths for engaging 5v5 matches.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Source 2</span>
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Valve Hammer</span>
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Level Design</span>
+                        </div>
+                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 7: iOS C4 Bomb App -->
+                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
+                    <div class="h-48 bg-gray-900 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/ffffff?text=Tactical+Bomb+App" alt="CS Bomb App" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Apr 2022 – Aug 2022</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • iOS Dev</div>
+                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">Tactical C4 Emulator</h3>
+                        <p class="text-gray-400 text-sm flex-grow mb-4">Developed a native iOS application that perfectly mimics the iconic C4 explosive sequences from Counter-Strike. Features authentic audio queues, UI arming interactions, and timers, designed exclusively for real-world Nerf battles.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Swift</span>
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Xcode</span>
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">iOS</span>
+                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">UI/UX</span>
+                        </div>
+                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -485,7 +524,7 @@
     </div>
 
     <!-- Floating Volume Control -->
-    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <div class="fixed top-28 right-6 z-50 flex items-center gap-3">
         <div id="floating-volume-panel" class="glass-panel px-4 py-3 rounded-full flex items-center shadow-2xl transition-all duration-300 opacity-0 translate-x-10 pointer-events-none">
             <svg class="w-4 h-4 mr-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
             <input type="range" id="floating-volume-bar" min="0" max="1" step="0.05" value="0.8" class="w-24 h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer">
@@ -1022,11 +1061,17 @@
             ctx.clearRect(0, 0, displayWidth, displayHeight);
 
             let averageVolume = 0;
+            let bassVolume = 0;
             if (analyser && isPlaying && dataArray) {
                 analyser.getByteFrequencyData(dataArray);
                 let sum = 0;
-                for (let i = 0; i < 32; i++) sum += dataArray[i];
+                let bassSum = 0;
+                for (let i = 0; i < 32; i++) {
+                    sum += dataArray[i];
+                    if (i < 8) bassSum += dataArray[i]; // Focus heavily on the low end for visual punch
+                }
                 averageVolume = sum / 32;
+                bassVolume = bassSum / 8;
             }
 
             const now = Date.now();
@@ -1038,12 +1083,21 @@
             }
 
             if (mainTitleEl) {
-                if (isPlaying) {
-                    let glowIntensity = 5;
-                    if (averageVolume > 0) {
-                        glowIntensity = 5 + (averageVolume / 255) * 45; // Dynamic neon blue aura intensity
-                    }
-                    mainTitleEl.style.textShadow = `0 0 ${glowIntensity}px rgba(0, 212, 255, 0.8), 0 0 ${glowIntensity * 2.5}px rgba(0, 212, 255, 0.6), 0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.4), 0 0 ${glowIntensity * 8}px rgba(0, 212, 255, 0.2)`;
+                if (isPlaying && dataArray) {
+                    // Calculate flowing offsets using time-based sine/cosine waves
+                    const time = Date.now() * 0.0015;
+                    const flowX = Math.sin(time) * 15;
+                    const flowY = Math.cos(time * 1.2) * 10;
+                    
+                    // Create an intensely reactive glow mapping based on the bass volume
+                    let glowIntensity = 8 + (bassVolume / 255) * 65;
+                    
+                    mainTitleEl.style.textShadow = `
+                        ${flowX}px ${flowY}px ${glowIntensity}px rgba(0, 212, 255, 0.9), 
+                        ${-flowX}px ${-flowY}px ${glowIntensity * 1.5}px rgba(0, 212, 255, 0.7), 
+                        0 0 ${glowIntensity * 3}px rgba(0, 212, 255, 0.5), 
+                        0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.3)
+                    `;
                 } else {
                     mainTitleEl.style.textShadow = 'none';
                 }
