@@ -844,7 +844,7 @@
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
         
         const monochromeGlows = ['#ffffff', '#eeeeee', '#dddddd', '#cccccc', '#bbbbbb', '#aaaaaa'];
-        const numPolygons = 75;
+        const numPolygons = window.innerWidth < 768 ? 25 : 75;
         let polygons = [];
         let particles = [];
         let ripples = [];
