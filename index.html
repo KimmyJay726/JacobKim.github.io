@@ -141,10 +141,18 @@
                         <a href="#youtube" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">YouTube</a>
                         <a href="#music" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Music</a>
                         <a href="#artwork" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Artwork</a>
-                        <button id="toggle-audio-btn" class="ml-4 pixel-btn w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Play/Pause Music">
-                            <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
-                            <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
-                        </button>
+                        <div class="ml-4 flex items-center space-x-2">
+                            <button id="nav-btn-prev" class="pixel-btn w-8 h-8 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Previous Track">
+                                <svg class="w-3.5 h-3.5 rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                            </button>
+                            <button id="toggle-audio-btn" class="pixel-btn w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Play/Pause Music">
+                                <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                                <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                            </button>
+                            <button id="nav-btn-next" class="pixel-btn w-8 h-8 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Next Track">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <!-- Mobile menu button -->
@@ -167,10 +175,18 @@
                 <a href="#artwork" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Artwork</a>
                 <div class="mt-4 flex items-center justify-between px-3 py-2 bg-white/5 rounded-lg border border-white/10">
                     <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Audio Control</span>
-                    <button id="toggle-audio-btn-mobile" class="pixel-btn w-10 h-10 rounded-full flex items-center justify-center">
-                        <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
-                        <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
-                    </button>
+                    <div class="flex items-center space-x-2">
+                        <button id="nav-btn-prev-mobile" class="pixel-btn w-8 h-8 rounded-full flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                        </button>
+                        <button id="toggle-audio-btn-mobile" class="pixel-btn w-10 h-10 rounded-full flex items-center justify-center">
+                            <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                        </button>
+                        <button id="nav-btn-next-mobile" class="pixel-btn w-8 h-8 rounded-full flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -201,7 +217,7 @@
                     Frontend &<br>Game Developer
                 </h1>
                 <p class="mt-4 text-xl md:text-2xl text-gray-400 font-light max-w-2xl mx-auto">
-                    Merging code, sound, and visual art into interactive web experiences.
+                    Aka: KimmyJ726
                 </p>
                 <div class="mt-10 flex justify-center gap-4">
                     <a href="#projects" class="pixel-btn px-8 py-4 rounded font-display uppercase tracking-widest text-sm font-bold">View Work</a>
@@ -364,14 +380,14 @@
                             <!-- Transport Buttons -->
                             <div class="flex items-center space-x-4">
                                 <button id="btn-prev" class="p-3 bg-white/5 hover:bg-white/15 text-white rounded-full transition-colors" title="Previous Track">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
+                                    <svg class="w-5 h-5 rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
                                 </button>
                                 <button id="btn-main-play" class="pixel-btn w-14 h-14 rounded-full flex items-center justify-center shadow-lg" title="Play/Pause">
                                     <svg id="main-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
                                     <svg id="main-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
                                 </button>
                                 <button id="btn-next" class="p-3 bg-white/5 hover:bg-white/15 text-white rounded-full transition-colors" title="Next Track">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11.556 5.231A1 1 0 0113 6.138v7.724a1 1 0 01-1.444.907l-6-3.862a1 1 0 010-1.814l6-3.862zM15 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z" transform="rotate(180 10 10)"/></svg>
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M8.444 5.231A1 1 0 007 6.138v7.724a1 1 0 001.444.907l6-3.862a1 1 0 000-1.814l-6-3.862zM5 5a1 1 0 011 1v8a1 1 0 11-2 0V6a1 1 0 011-1z"/></svg>
                                 </button>
                             </div>
 
@@ -436,6 +452,17 @@
 
     </div>
 
+    <!-- Floating Volume Control -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+        <div id="floating-volume-panel" class="glass-panel px-4 py-3 rounded-full flex items-center shadow-2xl transition-all duration-300 opacity-0 translate-x-10 pointer-events-none">
+            <svg class="w-4 h-4 mr-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+            <input type="range" id="floating-volume-bar" min="0" max="1" step="0.05" value="0.8" class="w-24 h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+        </div>
+        <button id="btn-floating-toggle" class="pixel-btn w-12 h-12 rounded-full flex items-center justify-center shadow-lg" title="Toggle Volume">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+        </button>
+    </div>
+
     <!-- Interactive Background Visualizer & Audio Engine Script -->
     <script>
         // Track list definitions (16 FLAC Audio Tracks)
@@ -478,6 +505,10 @@
         // Player Controls DOM Elements
         const toggleAudioBtn = document.getElementById('toggle-audio-btn');
         const toggleAudioBtnMobile = document.getElementById('toggle-audio-btn-mobile');
+        const navBtnPrev = document.getElementById('nav-btn-prev');
+        const navBtnNext = document.getElementById('nav-btn-next');
+        const navBtnPrevMobile = document.getElementById('nav-btn-prev-mobile');
+        const navBtnNextMobile = document.getElementById('nav-btn-next-mobile');
         const playerTitle = document.getElementById('player-title');
         const playerCounter = document.getElementById('player-track-counter');
         const btnMainPlay = document.getElementById('btn-main-play');
@@ -487,6 +518,9 @@
         const btnMute = document.getElementById('btn-mute');
         const seekBar = document.getElementById('seek-bar');
         const volumeBar = document.getElementById('volume-bar');
+        const floatingVolumeBar = document.getElementById('floating-volume-bar');
+        const floatingVolumePanel = document.getElementById('floating-volume-panel');
+        const btnFloatingToggle = document.getElementById('btn-floating-toggle');
         const currentTimeEl = document.getElementById('current-time');
         const totalDurationEl = document.getElementById('total-duration');
         const tracklistContainer = document.getElementById('tracklist-container');
@@ -660,16 +694,24 @@
         toggleAudioBtnMobile.addEventListener('click', toggleAudio);
         artPlayOverlay.addEventListener('click', toggleAudio);
 
-        btnPrev.addEventListener('click', () => {
+        function playPrevTrack() {
             let nextIndex = currentTrackIndex - 1;
             if (nextIndex < 0) nextIndex = trackList.length - 1;
             selectTrack(nextIndex, isPlaying);
-        });
+        }
 
-        btnNext.addEventListener('click', () => {
+        function playNextTrack() {
             let nextIndex = (currentTrackIndex + 1) % trackList.length;
             selectTrack(nextIndex, isPlaying);
-        });
+        }
+
+        btnPrev.addEventListener('click', playPrevTrack);
+        navBtnPrev.addEventListener('click', playPrevTrack);
+        if(navBtnPrevMobile) navBtnPrevMobile.addEventListener('click', playPrevTrack);
+
+        btnNext.addEventListener('click', playNextTrack);
+        navBtnNext.addEventListener('click', playNextTrack);
+        if(navBtnNextMobile) navBtnNextMobile.addEventListener('click', playNextTrack);
 
         btnPlayAll.addEventListener('click', () => {
             selectTrack(0, true);
@@ -699,6 +741,18 @@
 
         volumeBar.addEventListener('input', () => {
             audioElement.volume = volumeBar.value;
+            floatingVolumeBar.value = volumeBar.value;
+        });
+
+        floatingVolumeBar.addEventListener('input', () => {
+            audioElement.volume = floatingVolumeBar.value;
+            volumeBar.value = floatingVolumeBar.value;
+        });
+
+        btnFloatingToggle.addEventListener('click', () => {
+            floatingVolumePanel.classList.toggle('opacity-0');
+            floatingVolumePanel.classList.toggle('translate-x-10');
+            floatingVolumePanel.classList.toggle('pointer-events-none');
         });
 
         btnMute.addEventListener('click', () => {
