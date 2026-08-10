@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Projects, Music, & Art</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f6f7fb',
+                            900: '#0a0a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* The visualizer canvas stays fixed behind all content */
+        #visualizer-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none; /* Let clicks pass through to HTML, we'll track them manually */
+        }
+
+        /* Main content wrapper */
+        #content-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Typography enhancements */
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .pixel-btn {
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid #444;
+            color: #ddd;
+            transition: all 0.3s ease;
+        }
+        .pixel-btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 15px rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <!-- Background Canvas for Interactive Geometry -->
+    <canvas id="visualizer-canvas"></canvas>
+    <audio id="bg-music" src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" loop crossorigin="anonymous" style="display:none;"></audio>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="https://linktr.ee/KimmyJ726" target="_blank" class="font-display font-bold text-2xl tracking-widest text-white text-glow">
+                        Jacob Kim
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#projects" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Projects</a>
+                        <a href="#youtube" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">YouTube</a>
+                        <a href="#music" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Music</a>
+                        <a href="#artwork" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors">Artwork</a>
+                        <button id="toggle-audio-btn" class="ml-4 pixel-btn w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300" title="Play/Pause Music">
+                            <svg class="icon-play w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden glass-panel border-t-0" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#projects" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#youtube" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">YouTube</a>
+                <a href="#music" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Music</a>
+                <a href="#artwork" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Artwork</a>
+                <div class="mt-4 flex items-center justify-between px-3 py-2 bg-white/5 rounded-lg border border-white/10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Audio Player</span>
+                    <button id="toggle-audio-btn-mobile" class="pixel-btn w-10 h-10 rounded-full flex items-center justify-center">
+                        <svg class="icon-play w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                        <svg class="icon-pause w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Song Info Banner (appears below nav when playing) -->
+    <div id="song-info-banner" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
+        <div class="glass-panel px-5 py-2 rounded-full flex items-center gap-3">
+            <div class="flex space-x-1 items-end h-3">
+                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite] h-full"></div>
+                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_100ms] h-2/3"></div>
+                <div class="w-1 bg-green-400 animate-[bounce_1s_infinite_200ms] h-full"></div>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gray-200 drop-shadow-md">Now Playing: Tech House Vibes</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="content-wrapper">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-20">
+            <div class="text-center">
+                <h1 id="main-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter text-white mb-6 transform transition-transform duration-100 ease-out z-10 relative text-glow">
+                    Frontend &<br>Game Developer
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-400 font-light max-w-2xl mx-auto">
+                    Merging code, sound, and visual art into interactive web experiences.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#projects" class="pixel-btn px-8 py-4 rounded font-display uppercase tracking-widest text-sm font-bold">View Work</a>
+                    <a href="https://github.com/KimmyJay726" target="_blank" class="glass-panel px-8 py-4 rounded font-display uppercase tracking-widest text-sm font-bold hover:bg-white/10 transition-colors">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Featured Projects</h2>
+                <div class="h-1 w-24 bg-white/20 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/111/fff?text=Game+Engine" alt="Project 1" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-2xl font-display font-bold mb-2">Web Game Engine</h3>
+                        <p class="text-gray-400 text-sm flex-grow mb-4">A lightweight, canvas-based 2D game engine built entirely in TypeScript. Features physics, state management, and particle systems.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">TypeScript</span>
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">Canvas API</span>
+                        </div>
+                        <a href="#" class="text-white font-bold text-sm uppercase tracking-wide hover:underline">View Source &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/1a1a1a/fff?text=Audio+Synth" alt="Project 2" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-2xl font-display font-bold mb-2">Browser Synth</h3>
+                        <p class="text-gray-400 text-sm flex-grow mb-4">A polyphonic synthesizer using the Web Audio API. Includes oscillators, ADSR envelopes, and real-time frequency visualization.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">Web Audio API</span>
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">React</span>
+                        </div>
+                        <a href="#" class="text-white font-bold text-sm uppercase tracking-wide hover:underline">Play Now &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/222/fff?text=CLI+Tool" alt="Project 3" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-2xl font-display font-bold mb-2">Devflow CLI</h3>
+                        <p class="text-gray-400 text-sm flex-grow mb-4">A command-line interface tool for automating local development environment setups and docker container orchestration.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">Node.js</span>
+                            <span class="px-2 py-1 bg-white/10 rounded text-xs text-gray-300">Docker</span>
+                        </div>
+                        <a href="#" class="text-white font-bold text-sm uppercase tracking-wide hover:underline">Download &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YouTube Section -->
+        <section id="youtube" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Featured Videos</h2>
+                    <div class="h-1 w-24 bg-white/20 rounded"></div>
+                </div>
+                <a href="#" class="pixel-btn px-6 py-3 rounded text-sm font-bold uppercase">Subscribe on YouTube</a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Video 1 -->
+                <div class="glass-panel p-2 rounded-xl">
+                    <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <!-- Mock Video Thumbnail -->
+                        <img src="https://placehold.co/1280x720/050505/fff?text=Coding+Tutorial:+Canvas+API" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Building a Particle Engine from Scratch</h3>
+                        <p class="text-gray-400 text-sm">34K Views • 2 months ago</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="glass-panel p-2 rounded-xl">
+                    <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/111/fff?text=Web+Audio+API+Masterclass" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Web Audio API Masterclass</h3>
+                        <p class="text-gray-400 text-sm">12K Views • 5 months ago</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Section -->
+        <section id="music" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Original Music</h2>
+                <div class="h-1 w-24 bg-white/20 rounded"></div>
+            </div>
+
+            <div class="glass-panel rounded-xl overflow-hidden p-6 md:p-10">
+                <div class="flex flex-col md:flex-row gap-8 items-center md:items-start mb-10">
+                    <img src="https://placehold.co/300x300/1a1a1a/fff?text=Album+Art" alt="Album Cover" class="w-48 h-48 rounded-lg shadow-2xl object-cover">
+                    <div class="flex-grow text-center md:text-left">
+                        <h3 class="text-3xl font-display font-bold mb-2 text-glow">Neon Horizons EP</h3>
+                        <p class="text-gray-400 mb-6">Electronic / Synthwave • 2025</p>
+                        <div class="flex justify-center md:justify-start gap-4">
+                            <button class="pixel-btn px-6 py-2 rounded text-sm font-bold uppercase flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg> Play All
+                            </button>
+                            <button class="bg-white/10 hover:bg-white/20 transition-colors px-6 py-2 rounded text-sm font-bold uppercase">Spotify</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tracklist -->
+                <div class="space-y-2">
+                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
+                        <span class="w-8 text-gray-500 group-hover:text-white">01</span>
+                        <span class="flex-grow font-medium">Digital Dawn</span>
+                        <span class="text-gray-500">3:42</span>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
+                        <span class="w-8 text-gray-500 group-hover:text-white">02</span>
+                        <span class="flex-grow font-medium">Cybernetic Pulse</span>
+                        <span class="text-gray-500">4:15</span>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
+                        <span class="w-8 text-gray-500 group-hover:text-white">03</span>
+                        <span class="flex-grow font-medium">Logic Gates</span>
+                        <span class="text-gray-500">2:58</span>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-white/5 rounded-lg transition-colors group cursor-pointer">
+                        <span class="w-8 text-gray-500 group-hover:text-white">04</span>
+                        <span class="flex-grow font-medium">System Override</span>
+                        <span class="text-gray-500">5:10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artwork Section -->
+        <section id="artwork" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 mb-24">
+            <div class="mb-16 text-center">
+                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Generative Art</h2>
+                <div class="h-1 w-24 bg-white/20 rounded mx-auto"></div>
+                <p class="mt-4 text-gray-400">Algorithmic creations using shaders, canvas, and mathematics.</p>
+            </div>
+
+            <!-- Masonry Grid Approximation using CSS Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="grid gap-4">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/0a0a0a/fff?text=Fractal+1" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/151515/fff?text=Noise+Field" alt="">
+                </div>
+                <div class="grid gap-4">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/222/fff?text=Geometry+2" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/050505/fff?text=Raymarch" alt="">
+                </div>
+                <div class="grid gap-4">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/111/fff?text=Particle+Sim" alt="">
+                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/1a1a1a/fff?text=Web+GL" alt="">
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 text-center text-gray-500 text-sm border-t border-white/5 glass-panel border-b-0 border-x-0 rounded-none">
+            <p>&copy; 2026 Creative Developer. All systems nominal.</p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Background Visualizer Script -->
+    <script>
+        // DOM Elements
+        const canvasEl = document.getElementById('visualizer-canvas');
+        const ctx = canvasEl.getContext('2d');
+        const mainTitleEl = document.getElementById('main-title');
+        const audioElement = document.getElementById('bg-music');
+        
+        // Navigation toggle
+        const toggleAudioBtn = document.getElementById('toggle-audio-btn');
+        const toggleAudioBtnMobile = document.getElementById('toggle-audio-btn-mobile');
+
+        // State Variables
+        let displayWidth = window.innerWidth;
+        let displayHeight = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        
+        let audioContext = null;
+        let analyser = null;
+        let source = null;
+        let dataArray = null;
+        
+        let isAudioInitialized = false;
+        let isPlaying = false;
+        let lastAnimateTime = Date.now();
+        let animationId;
+
+        // Visualizer config
+        const monochromeGlows = ['#ffffff', '#eeeeee', '#dddddd', '#cccccc', '#bbbbbb', '#aaaaaa'];
+        const numPolygons = 80; // slightly reduced for performance on a full site
+        let polygons = [];
+        let particles = [];
+        let ripples = [];
+        
+        let lastBeatTime = 0;
+        const beatInterval = (60000 / 130) * 2; // Approximate beat pulse logic
+        let titleBeatScale = 1.0;
+        let titleBounds = { centerX: displayWidth / 2, centerY: displayHeight / 2 };
+
+        function resizeCanvas() {
+            displayWidth = window.innerWidth;
+            displayHeight = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvasEl.width = Math.floor(displayWidth * dpr);
+            canvasEl.height = Math.floor(displayHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            
+            // Update title bounds for visualizer reaction
+            if (mainTitleEl) {
+                const rect = mainTitleEl.getBoundingClientRect();
+                titleBounds.centerX = rect.left + rect.width / 2;
+                titleBounds.centerY = rect.top + rect.height / 2;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ShatteredParticle {
+            constructor(x, y, radius, color) {
+                this.x = x;
+                this.y = y;
+                this.radius = radius * (0.25 + Math.random() * 0.35);
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 2.5 + 1.2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.12;
+                this.alpha = 1.0;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.vertices = [];
+                for (let i = 0; i < 3; i++) {
+                    this.vertices.push({ angleOffset: (Math.random() - 0.5) * 0.6, lengthMultiplier: Math.random() * 0.7 + 0.3 });
+                }
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.alpha -= this.decay;
+            }
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    const angle = (i / 3) * Math.PI * 2 + this.vertices[i].angleOffset;
+                    const r = this.radius * this.vertices[i].lengthMultiplier;
+                    if (i === 0) ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                    else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1;
+                ctx.lineJoin = 'round';
+                ctx.shadowBlur = 4 * this.alpha;
+                ctx.shadowColor = this.color;
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        class Polygon {
+            constructor(isInitial = false) {
+                this.reset();
+                if (isInitial) {
+                    const travelSteps = Math.random() * 1200;
+                    this.x += this.vx * travelSteps;
+                    this.y += this.vy * travelSteps;
+                }
+            }
+            reset() {
+                this.baseRadius = Math.random() * 20 + 8; // Slightly smaller for background
+                this.radius = this.baseRadius;
+                this.color = monochromeGlows[Math.floor(Math.random() * monochromeGlows.length)];
+                this.freqIndex = Math.floor(Math.random() * 80);
+                this.rotation = Math.random() * Math.PI * 2;
+                this.beatPulse = 0;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.008;
+                this.reactivity = Math.random() * 0.5 + 0.15;
+                this.vertices = [];
+                for (let i = 0; i < 3; i++) this.vertices.push({ angleOffset: (Math.random() - 0.5) * 0.9, lengthMultiplier: Math.random() * 0.8 + 0.4 });
+                const edge = Math.floor(Math.random() * 8);
+                const spawnOffset = 60;
+                const speedScale = 0.35; // Slower movement
+                
+                // Spawn off-screen logic
+                switch (edge) {
+                    case 0: this.x = -spawnOffset; this.y = -spawnOffset; this.vx = (Math.random() * 0.5 + 0.1) * speedScale; this.vy = (Math.random() * 0.5 + 0.1) * speedScale; break;
+                    case 1: this.x = Math.random() * displayWidth; this.y = -spawnOffset; this.vx = (Math.random() - 0.5) * 0.6 * speedScale; this.vy = (Math.random() * 0.5 + 0.15) * speedScale; break;
+                    case 2: this.x = displayWidth + spawnOffset; this.y = -spawnOffset; this.vx = -(Math.random() * 0.5 + 0.1) * speedScale; this.vy = (Math.random() * 0.5 + 0.1) * speedScale; break;
+                    case 3: this.x = displayWidth + spawnOffset; this.y = Math.random() * displayHeight; this.vx = -(Math.random() * 0.5 + 0.15) * speedScale; this.vy = (Math.random() - 0.5) * 0.6 * speedScale; break;
+                    case 4: this.x = displayWidth + spawnOffset; this.y = displayHeight + spawnOffset; this.vx = -(Math.random() * 0.5 + 0.1) * speedScale; this.vy = -(Math.random() * 0.5 + 0.1) * speedScale; break;
+                    case 5: this.x = Math.random() * displayWidth; this.y = displayHeight + spawnOffset; this.vx = (Math.random() - 0.5) * 0.6 * speedScale; this.vy = -(Math.random() * 0.5 + 0.15) * speedScale; break;
+                    case 6: this.x = -spawnOffset; this.y = displayHeight + spawnOffset; this.vx = (Math.random() * 0.5 + 0.1) * speedScale; this.vy = -(Math.random() * 0.5 + 0.1) * speedScale; break;
+                    case 7: this.x = -spawnOffset; this.y = Math.random() * displayHeight; this.vx = (Math.random() * 0.15 + 0.15) * speedScale; this.vy = (Math.random() - 0.5) * 0.6 * speedScale; break;
+                }
+            }
+            shatter() {
+                for (let i = 0; i < 4 + Math.floor(Math.random() * 4); i++) particles.push(new ShatteredParticle(this.x, this.y, this.radius, this.color));
+                this.reset();
+            }
+            update(audioData) {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.beatPulse *= 0.86;
+                if (this.x < -200 || this.x > displayWidth + 200 || this.y < -200 || this.y > displayHeight + 200) this.reset();
+
+                const audioValue = audioData ? audioData[this.freqIndex] : 0;
+                this.radius += (this.baseRadius + (audioValue / 255) * 20 * this.reactivity - this.radius) * 0.1;
+            }
+            draw(ctx, audioData) {
+                const audioValue = audioData ? audioData[this.freqIndex] : 0;
+                const pulse = 1 + this.beatPulse * 0.35;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    const angle = (i / 3) * Math.PI * 2 + this.vertices[i].angleOffset;
+                    const r = this.radius * this.vertices[i].lengthMultiplier * pulse;
+                    if (i === 0) ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                    else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; // More subtle strokes for background
+                ctx.lineWidth = 1;
+                ctx.lineJoin = 'round';
+                ctx.shadowBlur = isPlaying ? (3 + (audioValue / 255) * 15) : 3;
+                ctx.shadowColor = this.color;
+                
+                // Fill slightly interactive
+                const fillAlpha = isPlaying ? Math.min(0.2, (audioValue / 255) * 0.3) : 0.05;
+                ctx.fillStyle = `rgba(255, 255, 255, ${fillAlpha})`;
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function warpPoint(px, py, now) {
+            let wx = px;
+            let wy = py;
+            for (const r of ripples) {
+                const age = now - r.startTime;
+                const progress = age / r.duration;
+                if (progress >= 1) continue;
+                const dist = Math.hypot(px - r.x, py - r.y);
+                const distFromWave = Math.abs(dist - r.maxRadius * progress);
+                if (distFromWave < 100) {
+                    const strength = (Math.cos((distFromWave / 100) * Math.PI) + 1) * 0.5 * (1 - progress) * r.intensity;
+                    const displacement = Math.sin(dist * 0.05 - progress * 8) * 35 * strength;
+                    wx += Math.cos(Math.atan2(py - r.y, px - r.x)) * displacement;
+                    wy += Math.sin(Math.atan2(py - r.y, px - r.x)) * displacement;
+                }
+            }
+            return { x: wx, y: wy };
+        }
+
+        function drawRipplingGrid(ctx) {
+            ctx.save();
+            const now = Date.now();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)'; // Very subtle grid
+            ctx.lineWidth = 1;
+            const gridSize = 100;
+            for (let i = 0; i <= Math.ceil(displayHeight / gridSize); i++) {
+                ctx.beginPath();
+                for (let x = 0; x <= displayWidth + 30; x += 20) {
+                    const w = warpPoint(x, i * gridSize, now);
+                    if (x === 0) ctx.moveTo(w.x, w.y);
+                    else ctx.lineTo(w.x, w.y);
+                }
+                ctx.stroke();
+            }
+            for (let i = 0; i <= Math.ceil(displayWidth / gridSize); i++) {
+                ctx.beginPath();
+                for (let y = 0; y <= displayHeight + 30; y += 20) {
+                    const w = warpPoint(i * gridSize, y, now);
+                    if (y === 0) ctx.moveTo(w.x, w.y);
+                    else ctx.lineTo(w.x, w.y);
+                }
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function triggerGridRipple(x, y, intensity) {
+            ripples.push({ x, y, startTime: Date.now(), duration: 1200, maxRadius: 400 + Math.random() * 200, intensity });
+        }
+
+        function initAudio() {
+            if (isAudioInitialized) return;
+            
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+                console.error('Web Audio API is not supported.');
+                return;
+            }
+
+            audioContext = new AudioCtx();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            source = audioContext.createMediaElementSource(audioElement);
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+
+            audioElement.volume = 0.5;
+            isAudioInitialized = true;
+        }
+
+        function toggleAudio() {
+            if (!isAudioInitialized) {
+                initAudio();
+            }
+            
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            const playIcons = document.querySelectorAll('.icon-play');
+            const pauseIcons = document.querySelectorAll('.icon-pause');
+            const songBanner = document.getElementById('song-info-banner');
+
+            if (isPlaying) {
+                audioElement.pause();
+                isPlaying = false;
+                playIcons.forEach(icon => icon.classList.remove('hidden'));
+                pauseIcons.forEach(icon => icon.classList.add('hidden'));
+                
+                if(songBanner) {
+                    songBanner.classList.remove('opacity-100', 'translate-y-0');
+                    songBanner.classList.add('opacity-0', '-translate-y-4');
+                }
+            } else {
+                audioElement.play().then(() => {
+                    isPlaying = true;
+                    playIcons.forEach(icon => icon.classList.add('hidden'));
+                    pauseIcons.forEach(icon => icon.classList.remove('hidden'));
+                    
+                    if(songBanner) {
+                        songBanner.classList.remove('opacity-0', '-translate-y-4');
+                        songBanner.classList.add('opacity-100', 'translate-y-0');
+                    }
+                }).catch(err => {
+                    console.log("Audio play blocked", err);
+                });
+            }
+        }
+
+        toggleAudioBtn.addEventListener('click', toggleAudio);
+        toggleAudioBtnMobile.addEventListener('click', toggleAudio);
+
+        // Global interaction listener for ripple and shatter
+        document.addEventListener('click', (e) => {
+            // Only shatter if they clicked the background or a glass panel, ignore direct button clicks to avoid double actions
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            triggerGridRipple(x, y, 0.7);
+
+            polygons.forEach((p) => {
+                if (Math.hypot(x - p.x, y - p.y) < p.radius * 3) {
+                    p.shatter();
+                }
+            });
+        });
+
+        // Initialize entities
+        for (let i = 0; i < numPolygons; i++) {
+            polygons.push(new Polygon(true));
+        }
+
+        function animate() {
+            // Base background clear - keep it pure dark
+            ctx.clearRect(0, 0, displayWidth, displayHeight);
+
+            let averageVolume = 0;
+            if (analyser && isPlaying && dataArray) {
+                analyser.getByteFrequencyData(dataArray);
+                let sum = 0;
+                for (let i = 0; i < 32; i++) sum += dataArray[i];
+                averageVolume = sum / 32;
+            }
+
+            const now = Date.now();
+            
+            // Automatic ambient pulsing even without audio
+            if (now - lastBeatTime >= beatInterval) {
+                lastBeatTime = now;
+                // Periodic ripple in center or randomly
+                if(Math.random() > 0.5) triggerGridRipple(titleBounds.centerX, titleBounds.centerY + (window.scrollY * 0.5), 0.4);
+                
+                polygons.forEach((p) => { p.beatPulse = Math.max(p.beatPulse, 0.16); });
+            }
+
+            // Smooth scaling of title - STRICTLY audio reactive
+            let targetScale = 1.0;
+            if (isPlaying && averageVolume > 0) {
+                targetScale = 1.0 + (averageVolume / 255) * 0.15;
+            }
+            titleBeatScale += (targetScale - titleBeatScale) * 0.15;
+            
+            if(mainTitleEl) {
+                mainTitleEl.style.transform = `scale(${titleBeatScale})`;
+            }
+
+            ripples = ripples.filter((r) => now - r.startTime < r.duration);
+            drawRipplingGrid(ctx);
+            
+            polygons.forEach((p) => {
+                p.update(isPlaying ? dataArray : null);
+                p.draw(ctx, isPlaying ? dataArray : null);
+            });
+            
+            particles.forEach((p) => {
+                p.update();
+                p.draw(ctx);
+            });
+            particles = particles.filter((p) => p.alpha > 0);
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-black/90');
+                navbar.classList.remove('bg-black/80');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-black/90');
+                navbar.classList.add('bg-black/80');
+            }
+        });
+
+        // Start animation loop
+        animate();
+    </script>
+</body>
+</html>
