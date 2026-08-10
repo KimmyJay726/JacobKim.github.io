@@ -213,7 +213,7 @@
         <!-- Hero Section -->
         <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-20">
             <div class="text-center">
-                <h1 id="main-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter text-white mb-6 transform transition-transform duration-100 ease-out z-10 relative text-glow">
+                <h1 id="main-title" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter text-white mb-6 z-10 relative" style="text-shadow: 0 0 5px rgba(0, 212, 255, 0.8), 0 0 12.5px rgba(0, 212, 255, 0.6), 0 0 25px rgba(0, 212, 255, 0.4);">
                     Frontend &<br>Game Developer
                 </h1>
                 <p class="mt-4 text-xl md:text-2xl text-gray-400 font-light max-w-2xl mx-auto">
@@ -288,42 +288,21 @@
         <section id="youtube" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
             <div class="mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Featured Videos</h2>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Featured Video</h2>
                     <div class="h-1 w-24 bg-white/20 rounded"></div>
                 </div>
-                <a href="#" class="pixel-btn px-6 py-3 rounded text-sm font-bold uppercase">Subscribe on YouTube</a>
+                <a href="https://www.youtube.com/@kimmyj726" target="_blank" class="pixel-btn px-6 py-3 rounded text-sm font-bold uppercase tracking-wider">Subscribe on YouTube</a>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Video 1 -->
-                <div class="glass-panel p-2 rounded-xl">
-                    <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
-                        <img src="https://placehold.co/1280x720/050505/fff?text=Coding+Tutorial:+Canvas+API" alt="Tutorial" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
-                            </div>
-                        </div>
+            <div class="max-w-4xl mx-auto">
+                <!-- Featured Video Embedded -->
+                <div class="glass-panel p-2 rounded-xl shadow-2xl">
+                    <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/wJw6lI9Omb8?si=rJjvmjK47SN7xr7g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-lg mb-1">Building a Particle Engine from Scratch</h3>
-                        <p class="text-gray-400 text-sm">34K Views • 2 months ago</p>
-                    </div>
-                </div>
-
-                <!-- Video 2 -->
-                <div class="glass-panel p-2 rounded-xl">
-                    <div class="aspect-video w-full bg-black rounded-lg overflow-hidden relative group cursor-pointer">
-                        <img src="https://placehold.co/1280x720/111/fff?text=Web+Audio+API+Masterclass" alt="Masterclass" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-lg mb-1">Web Audio API Masterclass</h3>
-                        <p class="text-gray-400 text-sm">12K Views • 5 months ago</p>
+                    <div class="p-6 text-center md:text-left">
+                        <h3 class="font-bold text-2xl mb-2 font-display">Check out my latest creation</h3>
+                        <p class="text-gray-400 text-sm">Dive into the process and see how it all comes together.</p>
                     </div>
                 </div>
             </div>
@@ -777,7 +756,6 @@
         
         let lastBeatTime = 0;
         const beatInterval = (60000 / 128) * 2;
-        let titleBeatScale = 1.0;
         let titleBounds = { centerX: displayWidth / 2, centerY: displayHeight / 2 };
 
         function resizeCanvas() {
@@ -862,7 +840,6 @@
                 this.color = monochromeGlows[Math.floor(Math.random() * monochromeGlows.length)];
                 this.freqIndex = Math.floor(Math.random() * 80);
                 this.rotation = Math.random() * Math.PI * 2;
-                this.beatPulse = 0;
                 this.rotationSpeed = (Math.random() - 0.5) * 0.008;
                 this.reactivity = Math.random() * 0.5 + 0.15;
                 this.vertices = [];
@@ -891,7 +868,6 @@
                 this.x += this.vx;
                 this.y += this.vy;
                 this.rotation += this.rotationSpeed;
-                this.beatPulse *= 0.82;
                 if (this.x < -200 || this.x > displayWidth + 200 || this.y < -200 || this.y > displayHeight + 200) this.reset();
 
                 const audioValue = audioData ? audioData[this.freqIndex] : 0;
@@ -899,14 +875,13 @@
             }
             draw(ctx, audioData) {
                 const audioValue = audioData ? audioData[this.freqIndex] : 0;
-                const pulse = 1 + this.beatPulse * 0.65;
                 ctx.save();
                 ctx.translate(this.x, this.y);
                 ctx.rotate(this.rotation);
                 ctx.beginPath();
                 for (let i = 0; i < 3; i++) {
                     const angle = (i / 3) * Math.PI * 2 + this.vertices[i].angleOffset;
-                    const r = this.radius * this.vertices[i].lengthMultiplier * pulse;
+                    const r = this.radius * this.vertices[i].lengthMultiplier;
                     if (i === 0) ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
                     else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
                 }
@@ -1006,19 +981,16 @@
                 lastBeatTime = now;
                 if (isPlaying) {
                     if(Math.random() > 0.5) triggerGridRipple(titleBounds.centerX, titleBounds.centerY + (window.scrollY * 0.5), 0.35);
-                    polygons.forEach((p) => { p.beatPulse = Math.max(p.beatPulse, 0.55); });
-                    titleBeatScale = 1.35; // Accentuate bounce on beat
                 }
             }
 
-            let targetScale = 1.0;
+            let glowIntensity = 5;
             if (isPlaying && averageVolume > 0) {
-                targetScale = 1.0 + (averageVolume / 255) * 0.45; // Increased title scaling bounce
+                glowIntensity = 5 + (averageVolume / 255) * 45; // Dynamic neon blue aura intensity
             }
-            titleBeatScale += (targetScale - titleBeatScale) * 0.12;
             
             if (mainTitleEl) {
-                mainTitleEl.style.transform = `scale(${titleBeatScale})`;
+                mainTitleEl.style.textShadow = `0 0 ${glowIntensity}px rgba(0, 212, 255, 0.8), 0 0 ${glowIntensity * 2.5}px rgba(0, 212, 255, 0.6), 0 0 ${glowIntensity * 5}px rgba(0, 212, 255, 0.4), 0 0 ${glowIntensity * 8}px rgba(0, 212, 255, 0.2)`;
             }
 
             ripples = ripples.filter((r) => now - r.startTime < r.duration);
