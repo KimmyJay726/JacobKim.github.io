@@ -231,151 +231,184 @@
 
         <!-- Projects Section -->
         <section id="projects" class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="mb-16">
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Featured Projects</h2>
-                <div class="h-1 w-24 bg-white/20 rounded"></div>
+            <div class="mb-16 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4"><span class="hidden md:inline">Featured </span>Projects</h2>
+                    <div class="h-1 w-24 bg-white/20 rounded"></div>
+                </div>
+                <button id="toggle-projects-btn" class="md:hidden w-full sm:w-auto pixel-btn px-6 py-3 rounded text-sm font-bold uppercase tracking-wider">Show Projects</button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Project 1: Geometry Realm -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-800 relative overflow-hidden">
-                        <img src="Images/GRealmSpotify.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111/fff?text=Geometry+Realm';" alt="Geometry Realm" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">May 2022 – Present</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Phaser Studio Inc.</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">Geometry Realm</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">A story-driven web game built with Phaser and TypeScript featuring custom game loop mechanics, original artwork, immersive lore, and a full 16-track original lossless audio soundtrack.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Phaser</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">TypeScript</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Web Audio API</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Game Dev</span>
+            <div id="projects-container" class="hidden md:block w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+                    
+                    <!-- Project 1: Geometry Realm -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/GRealm.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/101010/ffffff?text=Geometry+Realm';" alt="Geometry Realm" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Active Development</span>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Project 2: OSINT Blackbox Capstone -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/OSINT.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/141414/ffffff?text=OSINT+Blackbox';" alt="OSINT Blackbox" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Aug 2025 – May 2026</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Carleton University • Capstone</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">OSINT Blackbox</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Intelligence web-scraping & recon engine that links cross-platform social media footprints. Uses Machine Learning bio analysis to extrapolate full name, occupation, location, and metadata to advocate digital privacy sanitization.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Beautiful Soup</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Machine Learning</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">OSINT</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Python</span>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Phaser Studio Inc.</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">Geometry Realm</h3>
+                                <p class="text-gray-400 text-sm mb-6">A story-driven web game built with Phaser and TypeScript featuring custom game loop mechanics, original artwork, immersive lore, and a full 16-track original lossless audio soundtrack.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Phaser</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">TypeScript</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Web Audio API</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Game Dev</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
                     </div>
-                </div>
 
-                <!-- Project 3: QNX Real Time Parking Manager -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/181818/ffffff?text=QNX+RTOS+Parking';" alt="QNX Real Time Parking Manager" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2026 – May 2026</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">QNX Parking Manager</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Real-time embedded RTOS system built on QNX Neutrino. Evaluates occupancy risk metrics in parking garages and dynamically calculates sub-second driver rerouting paths under rapidly shifting traffic conditions.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">QNX RTOS</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Embedded C/C++</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Real-Time Systems</span>
+                    <!-- Project 2: OSINT Blackbox Capstone -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/OSINT.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/141414/ffffff?text=OSINT+Blackbox';" alt="OSINT Blackbox" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Aug 2025 – May 2026</span>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Project 4: Real Time Concurrent Firefighting Drone Swarm -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1c1c1c/ffffff?text=Concurrent+Drone+Swarm';" alt="Firefighting Drone Swarm" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2025 – May 2025</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">Firefighting Drone Swarm</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Concurrent multi-agent swarm system programmed in Java. Orchestrates autonomous drone dispatch, assigns dynamic fire zone targets, and manages load-balancing algorithms without thread contention or race conditions.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Java</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Concurrency</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Multi-threading</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Swarm Logic</span>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Carleton University • Capstone</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">OSINT Blackbox</h3>
+                                <p class="text-gray-400 text-sm mb-6">Intelligence web-scraping & recon engine that links cross-platform social media footprints. Uses Machine Learning bio analysis to extrapolate full name, occupation, location, and metadata to advocate digital privacy sanitization.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Beautiful Soup</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Machine Learning</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">OSINT</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Python</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
                     </div>
-                </div>
 
-                <!-- Project 5: Amazin Online Bookstore -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/222222/ffffff?text=Amazin+Bookstore';" alt="Amazin Online Bookstore" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Sep 2025 – Dec 2025</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">Amazin Bookstore</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Full-stack e-commerce application featuring secure user authentication, product catalog management, and order fulfillment. Cloud-deployed on Azure with real-time log analytics via Grafana Loki.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Java</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">JavaScript</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">MS Azure</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Grafana Loki</span>
+                    <!-- Project 3: QNX Real Time Parking Manager -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/181818/ffffff?text=QNX+RTOS+Parking';" alt="QNX Real Time Parking Manager" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2026 – May 2026</span>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Project 6: Valve Hammer Map Maker -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/Campus.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2a1f1a/ffffff?text=CS2+Level+Design';" alt="CS2 Custom Maps" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2025 – May 2025</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • Valve Corp Engine</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">CS2 Campus Map</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Designed fully playable, highly competitive Counter-Strike 2 maps modeled accurately after the university campus. Handled complex brushwork, mesh optimizations, and competitive nav-paths for engaging 5v5 matches.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Source 2</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Valve Hammer</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Level Design</span>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">QNX Parking Manager</h3>
+                                <p class="text-gray-400 text-sm mb-6">Real-time embedded RTOS system built on QNX Neutrino. Evaluates occupancy risk metrics in parking garages and dynamically calculates sub-second driver rerouting paths under rapidly shifting traffic conditions.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">QNX RTOS</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Embedded C/C++</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Real-Time Systems</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
                     </div>
-                </div>
 
-                <!-- Project 7: iOS C4 Bomb App -->
-                <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-2 duration-300 border border-white/10">
-                    <div class="h-48 bg-gray-900 relative overflow-hidden">
-                        <img src="Images/Xcode.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Tactical+Bomb+App';" alt="CS Bomb App" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
-                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Apr 2022 – Aug 2022</span>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • iOS Dev</div>
-                        <h3 class="text-2xl font-display font-bold mb-2 text-white group-hover:text-glow">Tactical C4 Emulator</h3>
-                        <p class="text-gray-400 text-sm flex-grow mb-4">Developed a native iOS application that perfectly mimics the iconic C4 explosive sequences from Counter-Strike. Features authentic audio queues, UI arming interactions, and timers, designed exclusively for real-world Nerf battles.</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Swift</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Xcode</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">iOS</span>
-                            <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">UI/UX</span>
+                    <!-- Project 4: Real Time Concurrent Firefighting Drone Swarm -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1c1c1c/ffffff?text=Concurrent+Drone+Swarm';" alt="Firefighting Drone Swarm" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2025 – May 2025</span>
                         </div>
-                        <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1 mt-auto">Learn More &rarr;</a>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">Firefighting Drone Swarm</h3>
+                                <p class="text-gray-400 text-sm mb-6">Concurrent multi-agent swarm system programmed in Java. Orchestrates autonomous drone dispatch, assigns dynamic fire zone targets, and manages load-balancing algorithms without thread contention or race conditions.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Java</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Concurrency</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Multi-threading</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Swarm Logic</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
+                    <!-- Project 5: Amazin Online Bookstore -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/Carleton.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/222222/ffffff?text=Amazin+Bookstore';" alt="Amazin Online Bookstore" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Sep 2025 – Dec 2025</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Carleton University</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">Amazin Bookstore</h3>
+                                <p class="text-gray-400 text-sm mb-6">Full-stack e-commerce application featuring secure user authentication, product catalog management, and order fulfillment. Cloud-deployed on Azure with real-time log analytics via Grafana Loki.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Java</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">JavaScript</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">MS Azure</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Grafana Loki</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Valve Hammer Map Maker -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/Campus.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2a1f1a/ffffff?text=CS2+Level+Design';" alt="CS2 Custom Maps" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Jan 2025 – May 2025</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • Valve Corp Engine</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">CS2 Campus Map</h3>
+                                <p class="text-gray-400 text-sm mb-6">Designed fully playable, highly competitive Counter-Strike 2 maps modeled accurately after the university campus. Handled complex brushwork, mesh optimizations, and competitive nav-paths for engaging 5v5 matches.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Source 2</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Valve Hammer</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Level Design</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: iOS C4 Bomb App -->
+                    <div class="glass-panel rounded-xl overflow-hidden group cursor-pointer flex flex-col h-full transition-transform hover:-translate-y-1 duration-300 border border-white/10">
+                        <div class="h-48 w-full bg-gray-900 relative overflow-hidden flex-shrink-0">
+                            <img src="Images/Xcode.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Tactical+Bomb+App';" alt="CS Bomb App" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono font-semibold text-gray-300 border border-white/10">Apr 2022 – Aug 2022</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between w-full">
+                            <div>
+                                <div class="text-xs font-mono text-gray-400 mb-1">Self-Directed • iOS Dev</div>
+                                <h3 class="text-2xl font-display font-bold mb-3 text-white group-hover:text-glow">Tactical C4 Emulator</h3>
+                                <p class="text-gray-400 text-sm mb-6">Developed a native iOS application that perfectly mimics the iconic C4 explosive sequences from Counter-Strike. Features authentic audio queues, UI arming interactions, and timers, designed exclusively for real-world Nerf battles.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Swift</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">Xcode</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">iOS</span>
+                                    <span class="px-2.5 py-1 bg-white/10 rounded-md text-xs text-gray-300 font-mono">UI/UX</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/jacob-kim-b985013b3" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs md:text-sm uppercase tracking-wider hover:underline flex items-center gap-2">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </section>
 
@@ -407,10 +440,10 @@
         <section id="music" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
             <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Original Discography</h2>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4"><span class="hidden md:inline">Original </span>Discography</h2>
                     <div class="h-1 w-24 bg-white/20 rounded"></div>
                 </div>
-                <div class="text-gray-400 text-sm font-mono bg-white/5 px-4 py-2 rounded-lg border border-white/10">
+                <div class="text-gray-400 text-sm font-mono bg-white/5 px-4 py-2 rounded-lg border border-white/10 hidden sm:block">
                     16 Lossless FLAC Tracks
                 </div>
             </div>
@@ -496,25 +529,30 @@
 
         <!-- Artwork Section -->
         <section id="artwork" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 mb-24">
-            <div class="mb-16 text-center">
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Digital Art</h2>
-                <div class="h-1 w-24 bg-white/20 rounded mx-auto"></div>
-                <p class="mt-4 text-gray-400">Work In Progress...</p>
+            <div class="mb-16 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-6 text-center sm:text-left">
+                <div class="w-full sm:w-auto flex flex-col items-center sm:items-start">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">Digital Art</h2>
+                    <div class="h-1 w-24 bg-white/20 rounded"></div>
+                    <p class="mt-4 text-gray-400">Work In Progress...</p>
+                </div>
+                <button id="toggle-art-btn" class="md:hidden w-full sm:w-auto pixel-btn px-6 py-3 rounded text-sm font-bold uppercase tracking-wider">Show Art</button>
             </div>
 
             <!-- Masonry Grid Approximation -->
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/0a0a0a/fff?text=Example" alt="Example">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/151515/fff?text=Example" alt="Example">
-                </div>
-                <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/222/fff?text=Example" alt="Example">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/050505/fff?text=Example" alt="Example">
-                </div>
-                <div class="grid gap-4">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/111/fff?text=Example" alt="Example">
-                    <img class="h-auto max-w-full rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/1a1a1a/fff?text=Example" alt="Example">
+            <div id="art-container" class="hidden md:block w-full">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="grid gap-4">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x300/222/fff?text=Example" alt="Example">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x600/050505/fff?text=Example" alt="Example">
+                    </div>
+                    <div class="grid gap-4">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/111/fff?text=Example" alt="Example">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/1a1a1a/fff?text=Example" alt="Example">
+                    </div>
+                    <div class="grid gap-4">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x400/333/fff?text=Example" alt="Example">
+                        <img class="h-auto w-full object-cover rounded-lg glass-panel hover:scale-[1.02] transition-transform cursor-pointer" src="https://placehold.co/400x500/0a0a0a/fff?text=Example" alt="Example">
+                    </div>
                 </div>
             </div>
         </section>
@@ -930,7 +968,8 @@
                 }
             }
             reset() {
-                this.baseRadius = Math.random() * 20 + 8;
+                const isMobile = window.innerWidth < 768;
+                this.baseRadius = (Math.random() * 20 + 8) * (isMobile ? 0.5 : 1);
                 this.radius = this.baseRadius;
                 this.color = monochromeGlows[Math.floor(Math.random() * monochromeGlows.length)];
                 this.freqIndex = Math.floor(Math.random() * 80);
@@ -1014,7 +1053,8 @@
         function drawRipplingGrid(ctx) {
             ctx.save();
             const now = Date.now();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+            const isMobile = window.innerWidth < 768;
+            ctx.strokeStyle = isMobile ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.025)';
             ctx.lineWidth = 1;
             const gridSize = 100;
             for (let i = 0; i <= Math.ceil(displayHeight / gridSize); i++) {
@@ -1119,6 +1159,25 @@
             particles = particles.filter((p) => p.alpha > 0);
 
             requestAnimationFrame(animate);
+        }
+
+        // Toggle Buttons Logic for Mobile
+        const toggleProjectsBtn = document.getElementById('toggle-projects-btn');
+        const projectsContainer = document.getElementById('projects-container');
+        if (toggleProjectsBtn && projectsContainer) {
+            toggleProjectsBtn.addEventListener('click', () => {
+                projectsContainer.classList.toggle('hidden');
+                toggleProjectsBtn.textContent = projectsContainer.classList.contains('hidden') ? 'Show Projects' : 'Hide Projects';
+            });
+        }
+
+        const toggleArtBtn = document.getElementById('toggle-art-btn');
+        const artContainer = document.getElementById('art-container');
+        if (toggleArtBtn && artContainer) {
+            toggleArtBtn.addEventListener('click', () => {
+                artContainer.classList.toggle('hidden');
+                toggleArtBtn.textContent = artContainer.classList.contains('hidden') ? 'Show Art' : 'Hide Art';
+            });
         }
 
         // Initialize First Track & UI on load
